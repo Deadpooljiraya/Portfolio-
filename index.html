@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senthil Somasundaram | AI Automation Engineer & Enterprise Backend</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cinema: {
+              black: '#030407',
+              onyx: '#080a11',
+              card: 'rgba(12, 16, 28, 0.72)',
+              cyan: '#22d3ee',
+              violet: '#a855f7',
+              rose: '#f43f5e',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Cinematic Background Noise & Lighting */
+    body {
+      background-color: #030407;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(244, 63, 94, 0.05) 0%, transparent 50%),
+        linear-gradient(180deg, #030407 0%, #060913 50%, #020305 100%);
+    }
+
+    /* Ambient Cursor Spotlight */
+    #cursorGlow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.07) 0%, rgba(168, 85, 247, 0.04) 35%, transparent 70%);
+      z-index: 1;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    /* Grid Texture */
+    .cinema-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, transparent 75%);
+    }
+
+    /* Film Scanline */
+    .scanline {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.25) 51%);
+      background-size: 100% 4px;
+      z-index: 40;
+      opacity: 0.35;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: rgba(10, 14, 26, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .glass-panel:hover {
+      border-color: rgba(34, 211, 238, 0.25);
+      box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.6), 0 0 40px -10px rgba(34, 211, 238, 0.1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #030407; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #22d3ee; }
+
+    /* Print Styles */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      header, footer, nav, #cursorGlow, #canvasParticles, .scanline, .no-print { display: none !important; }
+      .print-surface { background: transparent !important; border: none !important; color: #000000 !important; }
+      .print-surface * { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- DYNAMIC SPOTLIGHT ELEMENT -->
+  <div id="cursorGlow"></div>
+
+  <!-- FILM GRAIN / SCANLINE OVERLAY -->
+  <div class="scanline"></div>
+
+  <!-- INTERACTIVE CANVAS (STARS / PARTICLES) -->
+  <canvas id="canvasParticles" class="fixed inset-0 pointer-events-none z-0 opacity-50"></canvas>
+
+  <!-- AMBIENT GRID -->
+  <div class="fixed inset-0 cinema-grid pointer-events-none z-0"></div>
+
+  <!-- APP SHELL -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- CINEMATIC NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-white/5 bg-[#030407]/80 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+        
+        <!-- LOGO & BRAND -->
+        <div onclick="navigateTab('home')" class="cursor-pointer flex items-center gap-3.5 group">
+          <div class="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-violet-600 to-rose-500 p-[1.5px] transition-transform duration-300 group-hover:scale-105">
+            <div class="w-full h-full bg-[#05070d] rounded-2xl flex items-center justify-center">
+              <span class="font-extrabold text-sm tracking-wider bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">SS</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm font-bold tracking-wider uppercase text-white group-hover:text-cyan-300 transition-colors">Senthil Somasundaram</h1>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            </div>
+            <p class="text-[11px] font-mono text-cyan-400/80">AI Automation Engineer &bull; TCS / Landmark Group</p>
+          </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="hidden md:flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.03] border border-white/10">
+          <button onclick="navigateTab('home')" id="tabBtn-home" class="nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 transition flex items-center gap-2">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            <span>Overview</span>
+          </button>
+          <button onclick="navigateTab('projects')" id="tabBtn-projects" class="nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+            <span>Architectures</span>
+          </button>
+          <button onclick="navigateTab('lab')" id="tabBtn-lab" class="nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+            <span>Interactive AI Lab</span>
+          </button>
+          <button onclick="navigateTab('roadmap')" id="tabBtn-roadmap" class="nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Roadmap</span>
+          </button>
+          <button onclick="navigateTab('resume')" id="tabBtn-resume" class="nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+            <span>Resume</span>
+          </button>
+          <button onclick="navigateTab('contact')" id="tabBtn-contact" class="nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-2">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Contact</span>
+          </button>
+        </nav>
+
+        <!-- CTA BADGE -->
+        <div class="flex items-center gap-3">
+          <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/20 text-[11px] font-mono text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Available for AI Engineer Roles</span>
+          </div>
+          <button onclick="navigateTab('contact')" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 via-sky-500 to-violet-600 text-black font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg shadow-cyan-500/20 hover:opacity-95 transition">
+            <span>Hire Senthil</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+      <!-- ========================================================================= -->
+      <!-- TAB 1: OVERVIEW / HERO -->
+      <!-- ========================================================================= -->
+      <section id="panel-home" class="tab-panel space-y-12">
+
+        <!-- CINEMATIC HERO BANNER -->
+        <div class="relative overflow-hidden rounded-[2.5rem] border border-white/10 glass-panel p-8 sm:p-14 shadow-2xl">
+          
+          <!-- TOP CHAPTER METADATA (KYOTO STYLE) -->
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+            <div class="flex items-center gap-3">
+              <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-cyan-400 bg-cyan-950/60 border border-cyan-800/40 px-3 py-1 rounded-full">
+                CHAPTER 00 // THE DUAL-STACK ENGINEER
+              </span>
+              <span class="text-[11px] font-mono text-gray-500">CLIENT: LANDMARK GROUP (LMG) UAE</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-violet-300">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-violet-400"></i>
+              <span>IN SERVICE SINCE: 18-NOV-2021</span>
+            </div>
+          </div>
+
+          <!-- HERO CONTENT -->
+          <div class="mt-8 max-w-4xl space-y-6">
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-[0.95]">
+              AI Automation Built on <br />
+              <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+                Real production workloads.
+              </span>
+            </h1>
+
+            <!-- DYNAMIC TYPING LINE -->
+            <div class="h-8 flex items-center font-mono text-cyan-300 text-sm sm:text-xl">
+              <span id="typingRoleText"></span>
+              <span class="w-2 h-5 bg-cyan-400 animate-pulse ml-1 inline-block"></span>
+            </div>
+
+            <!-- DYNAMIC NARRATIVE WITH CALCULATED DATES -->
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              I am an AI Automation Engineer with <strong class="text-white dyn-years-exact">4.5+</strong> years of continuous enterprise engineering at 
+              <strong>Tata Consultancy Services (TCS)</strong> supporting UAE retail giant <strong>Landmark Group (LMG)</strong>. 
+              I do not treat AI as isolated prompt experimentation. I combine deep <strong>Oracle PL/SQL, dynamic IP database routing, and FastAPI</strong> 
+              with <strong>RAG, Qdrant vector similarity, and deterministic guardrails</strong> to automate mission-critical retail workflows.
+            </p>
+
+            <!-- LIVE DYNAMIC COUNTERS ROW -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+              <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition text-center">
+                <div class="text-3xl sm:text-4xl font-black text-cyan-400 font-mono dyn-years-exact">0</div>
+                <div class="text-xs font-semibold text-white mt-1">Years Experience</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">Calculated from 18-11-2021</div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-violet-500/30 transition text-center">
+                <div class="text-3xl sm:text-4xl font-black text-violet-400 font-mono dyn-months-exact">0</div>
+                <div class="text-xs font-semibold text-white mt-1">Total Service Months</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">TCS Landmark Support</div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-emerald-500/30 transition text-center">
+                <div class="text-3xl sm:text-4xl font-black text-emerald-400 font-mono">99.8%</div>
+                <div class="text-xs font-semibold text-white mt-1">SLA Compliance</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">Client Award Recognition</div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-rose-500/30 transition text-center">
+                <div class="text-3xl sm:text-4xl font-black text-rose-400 font-mono">98%</div>
+                <div class="text-xs font-semibold text-white mt-1">Manual Effort Saved</div>
+                <div class="text-[10px] text-gray-400 mt-0.5">PASS User Automation</div>
+              </div>
+            </div>
+
+            <!-- BUTTON ACTIONS -->
+            <div class="flex flex-wrap gap-3.5 pt-4">
+              <button onclick="navigateTab('projects')" class="flex items-center gap-2.5 bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-extrabold text-xs px-6 py-3.5 rounded-2xl shadow-xl shadow-cyan-500/20 hover:scale-[1.02] transition">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Explore Enterprise Systems</span>
+              </button>
+              <button onclick="navigateTab('lab')" class="flex items-center gap-2.5 glass-panel text-white font-bold text-xs px-6 py-3.5 rounded-2xl hover:border-cyan-400/40 transition">
+                <i data-lucide="flask-conical" class="w-4 h-4 text-cyan-400"></i>
+                <span>Launch Interactive Neural Lab</span>
+              </button>
+              <button onclick="navigateTab('resume')" class="flex items-center gap-2.5 glass-panel text-white font-bold text-xs px-6 py-3.5 rounded-2xl hover:border-violet-400/40 transition">
+                <i data-lucide="printer" class="w-4 h-4 text-violet-400"></i>
+                <span>View Live Resume</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-PILLAR FOUNDATION -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/5 pb-4">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">CORE ARCHITECTURAL COMPETENCIES</span>
+              <h2 class="text-2xl font-black text-white mt-1">Why This Profile Is Different</h2>
+            </div>
+            <p class="text-xs text-gray-400 max-w-md">Bridging the divide between high-concurrency relational Most AI developers only know Python notebooks. I bring production infrastructure, live database locks, enterprise SLAs, and probabilistic LLM agents.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- PILLAR 1 -->
+            <div class="glass-panel rounded-3xl p-7 space-y-4 transition duration-300">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">Production Incident & RCA Ownership</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Carried production support responsibilities for SIM, Sahla, RFID, and POS stores across UAE & KSA. 
+                I understand failure modes, high-stress SLA compliance (99.8%), and why an AI assistant must always enforce deterministic guardrails before taking action.
+              </p>
+            </div>
+
+            <!-- PILLAR 2 -->
+            <div class="glass-panel rounded-3xl p-7 space-y-4 transition duration-300">
+              <div class="w-12 h-12 rounded-2xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center">
+                <i data-lucide="database" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">Oracle Dual-DB Topology</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Mastery of Central Office (CO) and Store Back Office (BO) database topologies. 
+                Automated dynamic IP lookups, query optimization via Explain Plans, composite indexing, and row-locking concurrency guards (<code class="text-cyan-300">SELECT FOR UPDATE NOWAIT</code>).
+              </p>
+            </div>
+
+            <!-- PILLAR 3 -->
+            <div class="glass-panel rounded-3xl p-7 space-y-4 transition duration-300">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+                <i data-lucide="bot" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white">Vector Search, RAG & Agents</h3>
+              <p class="text-xs text-gray-400 leading-relaxed">
+                Engineering RAG architectures with Qdrant vector databases, recursive text chunking with overlap, 
+                cosine similarity calculations, Server-Sent Events (SSE) telemetry, and anti-hallucination verification pipelines.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 2: PROJECTS & ARCHITECTURES -->
+      <!-- ========================================================================= -->
+      <section id="panel-projects" class="tab-panel hidden space-y-8">
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-white/5 pb-6">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">CHAPTER 01 // PRODUCTION BUILDS</span>
+            <h2 class="text-3xl font-black text-white mt-1">Enterprise Automation & AI Systems</h2>
+            <p class="text-xs text-gray-400 mt-1">Real operational systems engineered for Landmark Group (LMG) alongside full-stack personal AI applications.</p>
+          </div>
+
+          <!-- FILTER PILLS -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyProjectFilter('All', this)" class="proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-bold bg-cyan-500 text-black transition">All</button>
+            <button onclick="applyProjectFilter('Enterprise Automation', this)" class="proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-semibold bg-white/5 text-gray-400 hover:text-white border border-white/5 transition">Enterprise Automation</button>
+            <button onclick="applyProjectFilter('Enterprise Workflow', this)" class="proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-semibold bg-white/5 text-gray-400 hover:text-white border border-white/5 transition">Enterprise Workflow</button>
+            <button onclick="applyProjectFilter('AI & RAG', this)" class="proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-semibold bg-white/5 text-gray-400 hover:text-white border border-white/5 transition">AI & RAG</button>
+            <button onclick="applyProjectFilter('Personal AI', this)" class="proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-semibold bg-white/5 text-gray-400 hover:text-white border border-white/5 transition">Personal AI</button>
+          </div>
+        </div>
+
+        <!-- MODAL DETAIL CONTAINER -->
+        <div id="projectDetailModal" class="hidden p-8 sm:p-10 rounded-[2.5rem] glass-panel border border-cyan-500/40 space-y-6 shadow-2xl animate-fade">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span id="modalCategory" class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400 bg-cyan-950/60 border border-cyan-800/40 px-3 py-1 rounded-full"></span>
+              <h3 id="modalHeading" class="text-2xl sm:text-3xl font-black text-white mt-3"></h3>
+              <p id="modalTagline" class="text-xs sm:text-sm text-gray-400 mt-1"></p>
+            </div>
+            <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-300 hover:text-white transition">
+              &times; Close
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 pt-2">
+            <div class="p-6 rounded-2xl bg-[#060810] border border-white/5 space-y-2">
+              <h4 class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i> The Operational Bottleneck
+              </h4>
+              <p id="modalProblem" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
+            </div>
+            <div class="p-6 rounded-2xl bg-[#060810] border border-white/5 space-y-2">
+              <h4 class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
+                <i data-lucide="trending-up" class="w-4 h-4"></i> Verified Production Impact
+              </h4>
+              <p id="modalImpact" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#060810] border border-white/5 space-y-3">
+            <h4 class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
+              <i data-lucide="cpu" class="w-4 h-4"></i> Technical Architecture & Engineering Decisions
+            </h4>
+            <ul id="modalSolutionList" class="space-y-2.5 text-xs sm:text-sm text-gray-300"></ul>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <h4 class="text-xs font-mono text-gray-400">Technical Stack & Protocols:</h4>
+            <div id="modalTechBadges" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- PROJECT GRID CARDS -->
+        <div id="projectsGrid" class="grid lg:grid-cols-2 gap-6"></div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 3: INTERACTIVE AI & SQL LAB -->
+      <!-- ========================================================================= -->
+      <section id="panel-lab" class="tab-panel hidden space-y-10">
+        
+        <div class="border-b border-white/5 pb-6">
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">CHAPTER 02 // NEURAL SIMULATION</span>
+          <h2 class="text-3xl font-black text-white mt-1">Interactive Diagnostic & Optimization Lab</h2>
+          <p class="text-xs text-gray-400 mt-1">Test the exact ticket classification heuristics and Oracle query tuning logic that power my day-to-day enterprise work.</p>
+        </div>
+
+        <div class="grid xl:grid-cols-2 gap-8">
+          
+          <!-- SIMULATOR 1: INTENT & DATABASE ROUTER -->
+          <div class="glass-panel rounded-3xl p-7 space-y-6">
+            <div class="flex items-center gap-3.5 border-b border-white/5 pb-4">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center font-bold">
+                <i data-lucide="bot" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">L1 Ticket Intent Classifier & Database Router</h3>
+                <p class="text-xs text-gray-400">Simulates automated routing to specific Oracle and Vector DB targets.</p>
+              </div>
+            </div>
+
+            <!-- CHIPS -->
+            <div class="space-y-2">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-gray-400">Click to load real incident scenarios:</div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="setSimInput('Store 042 cashier user account locked in PASS database')" class="text-xs px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-cyan-300 transition text-left">
+                  "Store 042 cashier user account locked"
+                </button>
+                <button onclick="setSimInput('Pre-issued coupon request for 35% promotional discount')" class="text-xs px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-cyan-300 transition text-left">
+                  "Pre-issued coupon request 35% discount"
+                </button>
+                <button onclick="setSimInput('Honeywell scanner in Store 019 beeping but not reading barcode')" class="text-xs px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-cyan-300 transition text-left">
+                  "Honeywell scanner beeping, not scanning"
+                </button>
+                <button onclick="setSimInput('SIM nightly batch query timeout on full table scan')" class="text-xs px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-cyan-300 transition text-left">
+                  "SIM nightly batch query timeout"
+                </button>
+              </div>
+            </div>
+
+            <!-- INPUT BAR -->
+            <div class="flex gap-2">
+              <input 
+                id="simQueryInput"
+                type="text" 
+                placeholder="Describe any store support incident..." 
+                class="flex-1 bg-black/40 border border-white/10 rounded-2xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400 font-sans"
+                onkeydown="if(event.key==='Enter') executeClassifier()"
+              />
+              <button 
+                id="btnClassify"
+                onclick="executeClassifier()" 
+                class="bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-extrabold text-xs px-5 py-3 rounded-2xl hover:opacity-95 transition shrink-0"
+              >
+                Classify & Route
+              </button>
+            </div>
+
+            <!-- SIMULATION OUTPUT BOX -->
+            <div id="simResultBox" class="hidden p-6 rounded-2xl bg-black/50 border border-cyan-500/30 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-400">Classified Intent:</span>
+                  <span id="outCategory" class="text-xs font-mono font-bold text-cyan-300 bg-cyan-950 px-2.5 py-1 rounded-lg border border-cyan-800"></span>
+                </div>
+                <div id="outConfidence" class="text-xs font-mono text-emerald-400"></div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                <div class="space-y-1">
+                  <div class="text-gray-400 font-semibold font-mono">Target Database Route:</div>
+                  <div id="outTarget" class="text-cyan-200 font-mono bg-white/[0.03] p-3 rounded-xl border border-white/5"></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-gray-400 font-semibold font-mono">Pipeline Execution:</div>
+                  <div id="outAction" class="text-gray-200 bg-white/[0.03] p-3 rounded-xl border border-white/5"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SIMULATOR 2: ORACLE SQL TUNING LAB -->
+          <div class="glass-panel rounded-3xl p-7 space-y-6">
+            <div class="flex items-center gap-3.5 border-b border-white/5 pb-4">
+              <div class="w-11 h-11 rounded-2xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center font-bold">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base">Oracle Query Optimization Simulator</h3>
+                <p class="text-xs text-gray-400">Toggle execution plan decisions and inspect live cost reduction.</p>
+              </div>
+            </div>
+
+            <!-- TOGGLES -->
+            <div class="space-y-3">
+              <div onclick="toggleSqlSwitch('sarg')" id="sqlBox-sarg" class="cursor-pointer p-3.5 rounded-2xl border border-white/10 bg-black/30 flex items-center justify-between transition">
+                <div>
+                  <div class="text-xs font-bold text-white">Make Date Filter Sargable</div>
+                  <div class="text-[11px] text-gray-400">Remove TRUNC() wrapping to unlock index range scans.</div>
+                </div>
+                <input type="checkbox" id="sqlChk-sarg" class="w-4 h-4 accent-cyan-400 pointer-events-none">
+              </div>
+
+              <div onclick="toggleSqlSwitch('index')" id="sqlBox-index" class="cursor-pointer p-3.5 rounded-2xl border border-white/10 bg-black/30 flex items-center justify-between transition">
+                <div>
+                  <div class="text-xs font-bold text-white">Add Composite Index (store_id, txn_date)</div>
+                  <div class="text-[11px] text-gray-400">Eliminates full table scans across high-volume transactions.</div>
+                </div>
+                <input type="checkbox" id="sqlChk-index" class="w-4 h-4 accent-cyan-400 pointer-events-none">
+              </div>
+
+              <div onclick="toggleSqlSwitch('bind')" id="sqlBox-bind" class="cursor-pointer p-3.5 rounded-2xl border border-white/10 bg-black/30 flex items-center justify-between transition">
+                <div>
+                  <div class="text-xs font-bold text-white">Use Oracle Bind Variables (:b_store_id)</div>
+                  <div class="text-[11px] text-gray-400">Reduces hard parsing overhead in the shared pool.</div>
+                </div>
+                <input type="checkbox" id="sqlChk-bind" class="w-4 h-4 accent-cyan-400 pointer-events-none">
+              </div>
+            </div>
+
+            <!-- CODE PREVIEW -->
+            <div class="p-4 rounded-2xl bg-black/50 border border-white/5 space-y-2">
+              <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Live Dynamic Query (query.sql):</div>
+              <pre id="sqlQueryOutput" class="text-xs font-mono text-cyan-200 overflow-x-auto leading-relaxed"></pre>
+            </div>
+
+            <!-- PERFORMANCE BAR -->
+            <div class="p-4 rounded-2xl bg-black/50 border border-white/5 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-400 font-mono">Access Path:</span>
+                <span id="sqlAccessPathDisplay" class="font-bold font-mono text-cyan-300">TABLE ACCESS FULL</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-gray-400 font-mono">Relative Plan Cost:</span>
+                <span class="text-sm font-bold font-mono text-emerald-400"><span id="sqlCostScore">100</span> / 100</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div id="sqlPerformanceBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div class="text-right text-[11px] text-gray-400">
+                Performance Gain: <strong id="sqlGainPercentage" class="text-emerald-400">0%</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 4: AI MASTERY ROADMAP -->
+      <!-- ========================================================================= -->
+      <section id="panel-roadmap" class="tab-panel hidden space-y-8">
+        
+        <div class="border-b border-white/5 pb-6">
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">CHAPTER 03 // CONCEPTUAL RIGOR</span>
+          <h2 class="text-3xl font-black text-white mt-1">AI Engineering Progression Matrix</h2>
+          <p class="text-xs text-gray-400 mt-1">A structured view of mathematical foundations, internal mechanics, and production system design.</p>
+        </div>
+
+        <div id="roadmapCardGrid" class="grid md:grid-cols-2 gap-4"></div>
+
+        <div class="p-6 sm:p-8 rounded-3xl bg-gray-900 border border-gray-800 space-y-4">
+          <h3 class="font-bold text-white text-base">The Core Production Principle I Stand By in Interviews</h3>
+          <div class="p-4 rounded-xl bg-gray-950 border border-gray-800 text-xs sm:text-sm text-cyan-300 font-mono leading-relaxed">
+            "Use LLMs for natural language understanding, intent extraction, and explanation. <br />
+            Use deterministic software, database constraints, and validated APIs for critical business rules and financial transactions. <br />
+            Never let a probabilistic model be the unverified authority over enterprise operations."
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 5: UNIFIED RESUME (AUTOMATIC DATES) -->
+      <!-- ========================================================================= -->
+      <section id="panel-resume" class="tab-panel hidden space-y-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/5 pb-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">CHAPTER 04 // PROFESSIONAL PROFILE</span>
+            <h2 class="text-3xl font-black text-white mt-1">Comprehensive Engineering Resume</h2>
+            <p class="text-xs text-gray-400">Auto-updating with live service calculations from 18-Nov-2021.</p>
+          </div>
+          <button onclick="window.print()" class="no-print flex items-center gap-2 bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg hover:opacity-95 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+
+        <!-- RESUME PAPER CARD -->
+        <div class="print-surface glass-panel rounded-[2.5rem] p-8 sm:p-12 space-y-8 text-gray-300">
+          
+          <!-- RESUME HEADER -->
+          <div class="border-b border-white/10 pb-6 space-y-2">
+            <h3 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Senthil Somasundaram</h3>
+            <p class="text-sm font-semibold text-cyan-400">AI Automation Engineer | Python Developer | Oracle PL/SQL & Production Support</p>
+            <div class="flex flex-wrap gap-4 text-xs text-gray-400 pt-1 font-mono">
+              <span>Phone: 7397021775</span>
+              <span>Email: senthilmanimegalai7@gmail.com</span>
+              <span>Location: Chennai, India</span>
+              <a href="http://www.linkedin.com/in/senthil-somasundaram-06b02120a" target="_blank" class="text-cyan-400 underline">LinkedIn Profile</a>
+            </div>
+          </div>
+
+          <!-- SUMMARY WITH DYNAMIC YEARS -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">Professional Summary</h4>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              AI Automation Engineer with <strong class="text-white dyn-years-exact">4.5+</strong> years of production experience at 
+              <strong>Tata Consultancy Services (TCS)</strong> supporting UAE retail conglomerate <strong>Landmark Group (LMG)</strong>. 
+              Proven background in developing full-stack automated user lifecycle management systems (Python, FastAPI, Oracle CO/BO dual DB), 
+              RAG pipelines (Qdrant Vector DB, semantic search, SSE streaming), and query optimization that improved batch data speeds by 60%. 
+              Recipient of client appreciation for maintaining 99.8% SLA compliance.
+            </p>
+          </div>
+
+          <!-- SKILLS MATRIX -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">Technical Skills</h4>
+            <div class="grid sm:grid-cols-2 gap-2 text-xs">
+              <div><strong class="text-white">AI & Automation:</strong> LLM Integration, RAG Pipelines, Vector DBs (Qdrant, ChromaDB), Prompt Engineering, Guardrails, HNSW Indexing.</div>
+              <div><strong class="text-white">Backend & APIs:</strong> Python, FastAPI, Flask, REST APIs, Server-Sent Events (SSE), Pydantic, Java, Spring Boot.</div>
+              <div><strong class="text-white">Databases:</strong> Oracle SQL, PL/SQL (Stored Procedures, Packages, Triggers), MySQL, PostgreSQL.</div>
+              <div><strong class="text-white">Performance Tuning:</strong> Explain Plan Analysis, Indexing, Performance Tuning, Cursors, Bulk Collect.</div>
+              <div><strong class="text-white">Tools & Cloud:</strong> Oracle Enterprise Manager (OEM), Toad, SQL Developer, OBIEE, Git, Azure DevOps.</div>
+              <div><strong class="text-white">Support & Operations:</strong> Root Cause Analysis (RCA), L2/L3 Incident Management, ITIL Foundation, SLA Compliance.</div>
+            </div>
+          </div>
+
+          <!-- EXPERIENCE TIMELINE -->
+          <div class="space-y-4">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">Work Experience</h4>
+            
+            <div class="space-y-2 border-l-2 border-cyan-500/30 pl-4 py-1">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <strong class="text-white text-sm">System Engineer | Tata Consultancy Services (TCS)</strong>
+                <span class="text-xs font-mono text-cyan-400">Nov 18, 2021 &ndash; Present (<span class="dyn-years-exact">4.5+</span> yrs)</span>
+              </div>
+              <div class="text-xs text-gray-400">Client: Landmark Group (LMG), UAE</div>
+              
+              <ul class="list-disc list-inside space-y-1.5 text-xs text-gray-300 pt-2 leading-relaxed">
+                <li>Automated PASS & SIM user management workflows using Python, FastAPI, and dual Oracle DBs (CO & BO), slashing manual provisioning time from 2-3 hours to under 30 seconds (98% reduction).</li>
+                <li>Architected PASS Pre-Issued Coupon 5-table state machine with discount threshold triggers and requester pilot testing validation.</li>
+                <li>Built Store Wi-Fi & Infra AI Diagnostics utilizing FastAPI with SSE streaming, Qdrant vector similarity retrieval for past incidents, and multi-tier network API telemetry.</li>
+                <li>Tuned complex retail SQL queries in high-volume systems (SIM, Sahla, RFID), improving batch data processing performance by 60%.</li>
+                <li>Delivered production support across high-volume retail environments, sustaining 99.8% SLA compliance and delivering verified Root Cause Analysis (RCA).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ACHIEVEMENTS & EDUCATION -->
+          <div class="grid sm:grid-cols-2 gap-6 pt-2">
+            <div class="space-y-2">
+              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">Achievements</h4>
+              <p class="text-xs text-gray-300">&bull; Ranked in <strong>Top 60 &ndash; India Innovation Challenge</strong> conducted by <strong>IIM Bangalore</strong>.</p>
+              <p class="text-xs text-gray-300">&bull; Client appreciation for maintaining 99.8% SLA compliance through database and automation improvements.</p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">Certifications & Education</h4>
+              <p class="text-xs text-gray-300">&bull; <strong>Certifications:</strong> ITIL Foundation, Advanced PL/SQL, Java (Coding Blocks), Spring Boot.</p>
+              <p class="text-xs text-gray-300">&bull; <strong>Education:</strong> BE Mechanical Engineering &ndash; Parishutham Institute of Technology and Science (2016 &ndash; 2019).</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- TAB 6: CONTACT -->
+      <!-- ========================================================================= -->
+      <section id="panel-contact" class="tab-panel hidden max-w-3xl mx-auto space-y-8">
+        
+        <div class="text-center space-y-2">
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">CHAPTER 05 // INITIALIZE CONTACT</span>
+          <h2 class="text-3xl font-black text-white">Let’s Build Something Intelligent</h2>
+          <p class="text-xs text-gray-400">Open for AI Automation Engineer, Python Backend, and Enterprise Support Engineering opportunities.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <a href="mailto:senthilmanimegalai7@gmail.com" class="glass-panel p-6 rounded-2xl flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-gray-500">Email Address</div>
+              <div class="text-xs font-bold text-white truncate">senthilmanimegalai7@gmail.com</div>
+            </div>
+          </a>
+
+          <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-gray-500">Phone / WhatsApp</div>
+              <div class="text-xs font-bold text-white">7397021775</div>
+            </div>
+          </div>
+
+          <a href="http://www.linkedin.com/in/senthil-somasundaram-06b02120a" target="_blank" class="glass-panel p-6 rounded-2xl flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-gray-500">LinkedIn Profile</div>
+              <div class="text-xs font-bold text-white">Connect on LinkedIn &rarr;</div>
+            </div>
+          </a>
+
+          <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-gray-500">Location</div>
+              <div class="text-xs font-bold text-white">Chennai, India</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-8 text-center space-y-4">
+          <h3 class="font-bold text-white text-base">Ready for an engineer who understands both AI and production stability?</h3>
+          <p class="text-xs text-gray-400 max-w-lg mx-auto">
+            I am actively interviewing with engineering teams building real-world automation, support intelligence, and production RAG pipelines.
+          </p>
+          <a 
+            href="mailto:senthilmanimegalai7@gmail.com?subject=Opportunity%20Discussion%20with%20Senthil" 
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-extrabold text-xs px-6 py-3.5 rounded-2xl shadow-xl shadow-cyan-500/20 hover:scale-[1.02] transition"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Send Direct Message</span>
+          </a>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-8 text-center text-xs text-gray-500 bg-[#020306]">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div>&copy; <span id="currentYearDisplay"></span> Senthil Somasundaram. All rights reserved.</div>
+        <div class="font-mono text-[11px] text-gray-400">
+          In Service Since: <strong class="text-cyan-300">18-Nov-2021</strong> (<span class="dyn-days-exact">0</span> Days)
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- VANILLA JAVASCRIPT (ZERO FRAMEWORKS, ZERO VS CODE ERRORS) -->
+  <!-- ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------
+    // 1. DATA SOURCE (BUILT FROM YOUR VERIFIED EXPERIENCE)
+    // -------------------------------------------------------------
+    const DATA_PROJECTS = [
+      {
+        id: "pass-sim-automation",
+        cat: "Enterprise Automation",
+        title: "PASS & SIM User Management Automation",
+        tagline: "End-to-end automated store user provisioning across dual Oracle databases (CO & BO).",
+        tech: ["Python", "FastAPI", "Oracle SQL", "cx_Oracle / oracledb", "Pydantic", "React"],
+        problem: "Store managers had to wait 2-3 hours for manual user provisioning. Support engineers had to manually query the Central Office (CO) DB, locate dynamic Back Office (BO) store IPs, and run manual insert scripts.",
+        impact: "Reduced user provisioning time from 2-3 hours to under 30 seconds; 98% manual effort eliminated while sustaining 99.8% SLA.",
+        solution: [
+          "Engineered full-stack automation via FastAPI REST endpoints and React L1 bot interface.",
+          "Implemented 8-step validation pipeline: Null check, Requestor Authorization (Manager check), and daily HCM file validation.",
+          "Dynamic Store IP lookup from Central Office (CO) DB (CO_MCH_DTLS table) to establish connection to dynamic Store Back Office (BO) DB.",
+          "Prevented concurrency locks using 'SELECT FOR UPDATE NOWAIT' and enforced bind variables to prevent SQL injection.",
+          "Approval routing system with pos_workflow.py logging into txn_request, txn_workflow, and txn_user_creation."
+        ]
+      },
+      {
+        id: "coupon-creation-workflow",
+        cat: "Enterprise Workflow",
+        title: "PASS Pre-Issued Coupon & Approval Workflow",
+        tagline: "5-table state machine automating retail coupon requests, threshold alerts & pilot testing.",
+        tech: ["Oracle PL/SQL", "FastAPI", "State Machine", "Audit Logging", "Role Based Access Control"],
+        problem: "Coupon requests for promotional discounts were handled over unstandardized email chains without threshold checks or verifiable pilot testing before store rollout.",
+        impact: "Zero unauthorized discounts, complete territory-level audit trail, demoed successfully to TCS & LMG leadership.",
+        solution: [
+          "Engineered a dedicated 5-table architecture in Oracle: User Access, Manager Details, Request Details, Workflow Table, and Manager Dashboard.",
+          "The Workflow Table serves as the heart of the system, tracking states: SUBMITTED → PENDING APPROVAL → APPROVED → PILOT TEST PENDING → PILOT TEST DONE → COMPLETED / REJECTED.",
+          "High-discount threshold logic: Triggers instant notifications to Area & Finance managers if discount percentages exceed preset limits.",
+          "Pilot Testing Gate: Approved coupons are unlocked for requester-led pilot testing at store level before territory-wide release."
+        ]
+      },
+      {
+        id: "infra-ai-diagnostics",
+        cat: "AI & RAG",
+        title: "Store Wi-Fi & Infra AI Diagnostic System",
+        tagline: "Autonomous L1 network incident diagnosis & similar ticket retrieval via Qdrant Vector DB.",
+        tech: ["Python", "FastAPI", "Server-Sent Events (SSE)", "Qdrant Vector DB", "GPT LLM", "Aruba APIs", "SolarWinds"],
+        problem: "Store Wi-Fi and network incident diagnosis across WAN, LAN, and Access Points (APs) manually took 30 to 45 minutes per ticket, stalling retail handheld scanners and POS devices.",
+        impact: "Cut L1 network diagnosis time from 45 minutes to under 60 seconds; continuous learning loop with every resolved ticket.",
+        solution: [
+          "Developed automated 3-tier diagnostic pipeline: WAN (SolarWinds router checks / Aruba SD-WAN), LAN (Switch status & active port counts), and Wi-Fi (Aruba Cloud Access Point status).",
+          "Implemented Server-Sent Events (SSE) in FastAPI to stream diagnostic telemetry to the React dashboard in real time.",
+          "Integrated Qdrant Vector DB: Automatically embeds resolved network tickets and retrieves top-4 semantically similar historical incidents with citations and verified steps.",
+          "Implemented Input Guardrails & prompt injection sanitization to secure model operations."
+        ]
+      },
+      {
+        id: "ai-assistant-pratheepa",
+        cat: "Personal AI",
+        title: "Interactive AI Chatbot & Real-Time Sync Hub",
+        tagline: "Multi-user web platform with Groq Llama-3.1 API, Firebase Realtime DB, and AI learning loop.",
+        tech: ["JavaScript", "Groq API (Llama-3.1)", "Firebase Realtime DB", "Telegram Bot API", "Canvas API", "GitHub Pages"],
+        problem: "Built an independent real-world application to master modern AI API integration, real-time cross-device data synchronization, and prompt engineering without relying on tutorials.",
+        impact: "Live production deployment on GitHub Pages; proved ability to ship full-stack AI applications outside work hours.",
+        solution: [
+          "Engineered two-user role architecture (User mode & Viewer mode) syncing real-time state across devices via Firebase.",
+          "Integrated Groq API running Llama-3.1-8b-instant with custom personality system prompt, session memory caching, and temperature tuning (0.9 for expressive persona).",
+          "Engineered AI feedback learning loop: Stores liked/disliked responses in Firebase to dynamically inject few-shot examples into future prompt context.",
+          "Integrated Telegram Bot Webhook API for automated urgent alerts based on user mood logs."
+        ]
+      },
+      {
+        id: "oracle-perf-tuning",
+        cat: "Enterprise Automation",
+        title: "Enterprise Retail SQL & PL/SQL Performance Tuning",
+        tagline: "Execution plan analysis, index optimization, and batch job stabilization for high-volume retail apps.",
+        tech: ["Oracle SQL", "PL/SQL", "Explain Plan", "Toad", "OEM", "DBMS_STATS", "OBIEE"],
+        problem: "High-volume retail tables in SIM, Sahla, and RFID systems experienced severe execution slowdowns during batch jobs and store closing cycles.",
+        impact: "60% data processing performance improvement; sustained 99.8% SLA compliance across high-volume retail systems.",
+        solution: [
+          "Analyzed execution plans, eliminating costly full-table scans through composite indexing and sargable query rewrites.",
+          "Built robust PL/SQL batch procedures using explicit cursors, bulk collect, and granular exception logging.",
+          "Tuned critical queries and automated scheduled jobs in Oracle Enterprise Manager (OEM)."
+        ]
+      }
+    ];
+
+    const DATA_ROADMAP = [
+      { name: "Tokens & Tokenization", status: "Mastered", desc: "Subword tokens, Byte-Pair Encoding, Token IDs, Context cost calculation." },
+      { name: "Context Window & Limits", status: "Mastered", desc: "Input vs output token allocation, Lost-in-the-Middle mitigation, sliding window context." },
+      { name: "Temperature & Top-p (Nucleus)", status: "Mastered", desc: "Logit scaling via Softmax, probability flattening vs sharpening, dynamic cumulative sampling." },
+      { name: "Hallucination & Grounding", status: "Mastered", desc: "Retrieval vs generation failure, claim-level evaluation, deterministic backend guardrails." },
+      { name: "Prompt Engineering", status: "Mastered", desc: "Role, Task, Context, Constraints, Few-shot examples, JSON schema enforcement, Prompt injection defense." },
+      { name: "Embeddings & Vector Math", status: "Mastered", desc: "Dense 1536-dim vectors, Cosine similarity vs Euclidean distance, bi-encoder representation." },
+      { name: "Vector Databases & HNSW", status: "Mastered", desc: "Hierarchical Navigable Small World, ANN graph search, Qdrant / ChromaDB, metadata filtering." },
+      { name: "Semantic & Hybrid Search", status: "Mastered", desc: "Dense semantic matching + Sparse BM25 lexical search combined via Reciprocal Rank Fusion (RRF)." },
+      { name: "RAG & Two-Stage Retrieval", status: "In Progress", desc: "Recursive chunking with 15% overlap, Cross-Encoder reranking, Grounded context injection." },
+      { name: "AI Agents & Tool Calling", status: "Next", desc: "Autonomous loop: Plan → Tool Execution → Observation → Verification → Final Response." }
+    ];
+
+    // -------------------------------------------------------------
+    // 2. AUTOMATIC EXPERIENCE ENGINE (JOINED 18-NOV-2021)
+    // -------------------------------------------------------------
+    const JOIN_DATE = new Date(2021, 10, 18); // 18-Nov-2021 (Month is 0-indexed: 10 = Nov)
+
+    function updateDynamicExperienceNumbers() {
+      const now = new Date();
+      const diffMs = now.getTime() - JOIN_DATE.getTime();
+      
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalMonths = Math.floor(totalDays / 30.4375);
+      const totalYearsDecimal = (totalDays / 365.25).toFixed(1);
+      const totalYearsInt = Math.floor(totalDays / 365.25);
+
+      // Update all elements with dynamic classes
+      document.querySelectorAll('.dyn-years-exact').forEach(el => {
+        el.innerText = totalYearsDecimal + "+";
+      });
+      document.querySelectorAll('.dyn-months-exact').forEach(el => {
+        el.innerText = totalMonths;
+      });
+      document.querySelectorAll('.dyn-days-exact').forEach(el => {
+        el.innerText = totalDays.toLocaleString();
+      });
+    }
+
+    // -------------------------------------------------------------
+    // 3. TAB NAVIGATION SYSTEM
+    // -------------------------------------------------------------
+    function navigateTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const targetPanel = document.getElementById('panel-' + tabId);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      // Update navbar button states
+      document.querySelectorAll('.nav-tab-item').forEach(btn => {
+        btn.className = "nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center gap-2";
+      });
+      const activeBtn = document.getElementById('tabBtn-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = "nav-tab-item px-4 py-2 rounded-xl text-xs font-semibold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 transition flex items-center gap-2";
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------
+    // 4. PROJECT FILTER & MODAL DISPLAY
+    // -------------------------------------------------------------
+    let activeFilterCategory = "All";
+
+    function renderProjectCards() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const filtered = activeFilterCategory === "All"
+        ? DATA_PROJECTS
+        : DATA_PROJECTS.filter(p => p.cat === activeFilterCategory);
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = "glass-panel p-7 rounded-[2rem] flex flex-col justify-between space-y-5 cursor-pointer group";
+        card.onclick = () => openProjectModal(p);
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400 bg-cyan-950/60 border border-cyan-800/40 px-3 py-1 rounded-full">
+                ${p.cat}
+              </span>
+              <span class="text-xs text-gray-500 font-mono">Click to inspect</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">${p.title}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">${p.tagline}</p>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-white/5">
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tech.map(t => `<span class="text-[10px] font-mono px-2.5 py-1 rounded-lg bg-black/40 border border-white/5 text-gray-300">${t}</span>`).join('')}
+            </div>
+            <div class="text-xs font-bold text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              <span>View architectural deep dive</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function applyProjectFilter(category, btnElement) {
+      activeFilterCategory = category;
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.className = "proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-semibold bg-white/5 text-gray-400 hover:text-white border border-white/5 transition";
+      });
+      btnElement.className = "proj-filter-btn text-xs px-3.5 py-1.5 rounded-xl font-bold bg-cyan-500 text-black transition";
+      closeProjectModal();
+      renderProjectCards();
+    }
+
+    function openProjectModal(p) {
+      document.getElementById('modalCategory').innerText = p.cat;
+      document.getElementById('modalHeading').innerText = p.title;
+      document.getElementById('modalTagline').innerText = p.tagline;
+      document.getElementById('modalProblem').innerText = p.problem;
+      document.getElementById('modalImpact').innerText = p.impact;
+
+      const solContainer = document.getElementById('modalSolutionList');
+      solContainer.innerHTML = p.solution.map(s => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-cyan-400 font-bold shrink-0 mt-0.5">&bull;</span>
+          <span>${s}</span>
+        </li>
+      `).join('');
+
+      const badgeContainer = document.getElementById('modalTechBadges');
+      badgeContainer.innerHTML = p.tech.map(t => `
+        <span class="text-xs font-mono px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-cyan-200">
+          ${t}
+        </span>
+      `).join('');
+
+      const modal = document.getElementById('projectDetailModal');
+      modal.classList.remove('hidden');
+      modal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectDetailModal').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------
+    // 5. ROADMAP RENDERING
+    // -------------------------------------------------------------
+    function renderRoadmapCards() {
+      const container = document.getElementById('roadmapCardGrid');
+      if (!container) return;
+      container.innerHTML = DATA_ROADMAP.map((topic, i) => {
+        const badgeColor = 
+          topic.status === "Mastered" ? "bg-emerald-950 text-emerald-300 border-emerald-800" :
+          topic.status === "In Progress" ? "bg-cyan-950 text-cyan-300 border-cyan-800" :
+          "bg-white/5 text-gray-400 border-white/10";
+        return `
+          <div class="glass-panel p-5 rounded-2xl space-y-2 border border-white/5 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-white font-mono">0${i+1}. ${topic.name}</span>
+                <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}">${topic.status}</span>
+              </div>
+              <p class="text-xs text-gray-400 leading-relaxed">${topic.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------
+    // 6. INTERACTIVE SIMULATOR 1 (CLASSIFIER & ROUTER)
+    // -------------------------------------------------------------
+    function setSimInput(text) {
+      document.getElementById('simQueryInput').value = text;
+      executeClassifier();
+    }
+
+    function executeClassifier() {
+      const query = (document.getElementById('simQueryInput').value || "").trim().toLowerCase();
+      if (!query) return;
+
+      const btn = document.getElementById('btnClassify');
+      btn.innerText = "Analyzing...";
+      btn.disabled = true;
+
+      setTimeout(() => {
+        let category = "General L2 Escalation";
+        let dbTarget = "CO_DB";
+        let action = "Route to human support engineer with captured system logs.";
+        let confidence = 74;
+
+        if (query.includes("pass") || query.includes("user") || query.includes("login") || query.includes("lock") || query.includes("account")) {
+          category = "PASS User Lifecycle & Provisioning";
+          dbTarget = "CO_DB (CO_MCH_DTLS) → Store BO_DB (PA_EM)";
+          action = "Execute validate_requestor() → Verify HCM file → Connect via Store BO IP → Automated User Creation / Unlock.";
+          confidence = 98;
+        } else if (query.includes("coupon") || query.includes("discount") || query.includes("promo")) {
+          category = "PASS Promotional Coupon Creation";
+          dbTarget = "Workflow Table (SUBMITTED) → Manager Details Table";
+          action = "Check discount threshold → Route to Area Manager Dashboard → Trigger Pilot Test upon approval.";
+          confidence = 95;
+        } else if (query.includes("wifi") || query.includes("network") || query.includes("scanner") || query.includes("ap") || query.includes("honeywell")) {
+          category = "Store Infra & Wi-Fi Access Point Diagnostic";
+          dbTarget = "Qdrant Vector DB (Historical Incident Retrieval)";
+          action = "Trigger 3-layer diagnostic (WAN SolarWinds → LAN Switch → Aruba Cloud APs) → Fetch Top-4 past resolutions.";
+          confidence = 93;
+        } else if (query.includes("slow") || query.includes("query") || query.includes("batch") || query.includes("sql")) {
+          category = "Oracle SQL Performance Issue";
+          dbTarget = "Oracle OEM / Execution Plan Cache";
+          action = "Inspect execution plan for full table scans → Check wait events → Apply composite indexing.";
+          confidence = 91;
+        }
+
+        document.getElementById('outCategory').innerText = category;
+        document.getElementById('outConfidence').innerText = "Confidence: " + confidence + "%";
+        document.getElementById('outTarget').innerText = dbTarget;
+        document.getElementById('outAction').innerText = action;
+
+        document.getElementById('simResultBox').classList.remove('hidden');
+        btn.innerText = "Classify & Route";
+        btn.disabled = false;
+        if (window.lucide) window.lucide.createIcons();
+      }, 350);
+    }
+
+    // -------------------------------------------------------------
+    // 7. INTERACTIVE SIMULATOR 2 (ORACLE SQL TUNING)
+    // -------------------------------------------------------------
+    const sqlOptionsState = { sarg: false, index: false, bind: false };
+
+    function toggleSqlSwitch(key) {
+      sqlOptionsState[key] = !sqlOptionsState[key];
+      document.getElementById('sqlChk-' + key).checked = sqlOptionsState[key];
+
+      const box = document.getElementById('sqlBox-' + key);
+      if (sqlOptionsState[key]) {
+        box.className = "cursor-pointer p-3.5 rounded-2xl border border-cyan-500/50 bg-cyan-950/20 flex items-center justify-between transition";
+      } else {
+        box.className = "cursor-pointer p-3.5 rounded-2xl border border-white/10 bg-black/30 flex items-center justify-between transition";
+      }
+      recalculateSqlSimulator();
+    }
+
+    function recalculateSqlSimulator() {
+      let cost = 100;
+      if (sqlOptionsState.sarg) cost -= 25;
+      if (sqlOptionsState.bind) cost -= 15;
+      if (sqlOptionsState.index) cost -= sqlOptionsState.sarg ? 40 : 5;
+
+      const dateFilter = sqlOptionsState.sarg
+        ? "t.txn_date >= TRUNC(SYSDATE)\n   AND t.txn_date <  TRUNC(SYSDATE) + 1"
+        : "TRUNC(t.txn_date) = TRUNC(SYSDATE)";
+
+      const storeFilter = sqlOptionsState.bind ? ":b_store_id" : "101";
+
+      document.getElementById('sqlQueryOutput').innerText = 
+`SELECT t.item_id, t.store_id, t.qty, t.txn_date
+  FROM stock_txn t
+ WHERE ${dateFilter}
+   AND t.store_id = ${storeFilter};`;
+
+      const path = (sqlOptionsState.index && sqlOptionsState.sarg)
+        ? "INDEX RANGE SCAN (idx_stock_store_date)"
+        : (sqlOptionsState.index ? "FULL SCAN (TRUNC prevents index use)" : "TABLE ACCESS FULL");
+
+      document.getElementById('sqlAccessPathDisplay').innerText = path;
+      document.getElementById('sqlCostScore').innerText = cost;
+      
+      const gain = 100 - cost;
+      document.getElementById('sqlPerformanceBar').style.width = gain + "%";
+      document.getElementById('sqlGainPercentage').innerText = gain + "%";
+    }
+
+    // -------------------------------------------------------------
+    // 8. TYPEWRITER EFFECT
+    // -------------------------------------------------------------
+    const ROLES = [
+      "AI Automation Engineer",
+      "Python & FastAPI Backend Developer",
+      "Oracle SQL & PL/SQL Optimization Specialist",
+      "Production Support & Root Cause Analysis Expert",
+      "RAG & Qdrant Vector Search Builder"
+    ];
+    let rolePointer = 0;
+    let charPointer = 0;
+    let isReversing = false;
+
+    function handleTypewriter() {
+      const current = ROLES[rolePointer];
+      const target = document.getElementById('typingRoleText');
+      if (!target) return;
+
+      if (!isReversing) {
+        target.innerText = current.substring(0, charPointer + 1);
+        charPointer++;
+        if (charPointer === current.length) {
+          isReversing = true;
+          setTimeout(handleTypewriter, 1800);
+          return;
+        }
+      } else {
+        target.innerText = current.substring(0, charPointer - 1);
+        charPointer--;
+        if (charPointer === 0) {
+          isReversing = false;
+          rolePointer = (rolePointer + 1) % ROLES.length;
+        }
+      }
+      setTimeout(handleTypewriter, isReversing ? 40 : 80);
+    }
+
+    // -------------------------------------------------------------
+    // 9. CURSOR SPOTLIGHT LISTENER
+    // -------------------------------------------------------------
+    window.addEventListener('mousemove', (e) => {
+      const glow = document.getElementById('cursorGlow');
+      if (glow) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      }
+    });
+
+    // -------------------------------------------------------------
+    // 10. PARTICLE CANVAS ANIMATION
+    // -------------------------------------------------------------
+    function initParticleField() {
+      const canvas = document.getElementById('canvasParticles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      for (let i = 0; i < 48; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.5 + 0.5,
+          color: Math.random() > 0.5 ? 'rgba(34, 211, 238, ' : 'rgba(168, 85, 247, '
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + '0.45)';
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // -------------------------------------------------------------
+    // 11. INITIALIZATION ON DOM LOAD
+    // -------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYearDisplay').innerText = new Date().getFullYear();
+      
+      updateDynamicExperienceNumbers();
+      renderProjectCards();
+      renderRoadmapCards();
+      recalculateSqlSimulator();
+      handleTypewriter();
+      initParticleField();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      // Recalculate experience automatically every hour
+      setInterval(updateDynamicExperienceNumbers, 1000 * 60 * 60);
+    });
+  </script>
+</body>
+</html>

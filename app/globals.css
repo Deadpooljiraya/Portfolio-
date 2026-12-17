@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cinema-black: #030407;
+}
+
+body {
+  background-color: var(--cinema-black);
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+h2 {
+  text-shadow: 0 0 32px rgba(34, 211, 238, 0.18);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030407;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}
+
+/* ---------- Light effects ---------- */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.animate-aurora-a {
+  animation: auroraA 20s ease-in-out infinite;
+}
+.animate-aurora-b {
+  animation: auroraB 24s ease-in-out infinite;
+}
+.animate-aurora-c {
+  animation: auroraC 28s ease-in-out infinite;
+}
+
+@keyframes auroraA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(120px, 80px) scale(1.2); }
+}
+@keyframes auroraB {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-140px, 100px) scale(0.9); }
+}
+@keyframes auroraC {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(100px, -120px) scale(1.25); }
+}
+
+.light-beam {
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 22%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transform: rotate(20deg);
+  animation: beamSweep 18s linear infinite;
+}
+
+@keyframes beamSweep {
+  0% { transform: translateX(0) rotate(20deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(650%) rotate(20deg); opacity: 0; }
+}
+
+.animate-glow {
+  animation: glowPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.25); }
+  50% { box-shadow: 0 0 38px rgba(139, 92, 246, 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .light-beam,
+  .animate-glow {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

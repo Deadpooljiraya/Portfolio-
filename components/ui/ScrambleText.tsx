@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
 
 export default function ScrambleText({
   text,
@@ -11,22 +13,32 @@ export default function ScrambleText({
   className?: string;
 }) {
   const [displayText, setDisplayText] = useState(text);
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
 
   const scramble = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
     let iteration = 0;
-    const interval = setInterval(() => {
+
+    intervalRef.current = setInterval(() => {
       setDisplayText(
         text
           .split("")
-          .map((letter, index) => {
-            if (index < iteration) return text[index];
-            return chars[Math.floor(Math.random() * chars.length)];
-          })
+          .map((_, index) =>
+            index < iteration ? text[index] : CHARS[Math.floor(Math.random() * CHARS.length)]
+          )
           .join("")
       );
 
-      if (iteration >= text.length) clearInterval(interval);
+      if (iteration >= text.length) {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        setDisplayText(text);
+      }
       iteration += 1 / 3;
     }, 30);
   };
@@ -34,7 +46,7 @@ export default function ScrambleText({
   return (
     <span
       onMouseEnter={scramble}
-      className={cn("cursor-default font-mono select-none transition-colors duration-200", className)}
+      className={cn("cursor-default select-none font-mono", className)}
     >
       {displayText}
     </span>

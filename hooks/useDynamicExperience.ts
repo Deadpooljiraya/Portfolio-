@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { JOIN_DATE } from "@/lib/data";
 
 export function useDynamicExperience() {
@@ -8,20 +8,17 @@ export function useDynamicExperience() {
 
   useEffect(() => {
     const calculate = () => {
-      const diffMs = new Date().getTime() - JOIN_DATE.getTime();
+      const diffMs = Date.now() - JOIN_DATE.getTime();
       const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const totalMonths = Math.floor(totalDays / 30.4375);
-      const totalYearsDecimal = (totalDays / 365.25).toFixed(1);
-
       setElapsed({
         days: totalDays,
-        months: totalMonths,
-        years: totalYearsDecimal,
+        months: Math.floor(totalDays / 30.4375),
+        years: (totalDays / 365.25).toFixed(1),
       });
     };
 
     calculate();
-    const interval = setInterval(calculate, 1000 * 60 * 60); // refresh every hour
+    const interval = setInterval(calculate, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, []);
 

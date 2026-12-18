@@ -12,14 +12,36 @@ const config: Config = {
         mono: ["var(--font-mono)", "Fira Code", "Courier New", "monospace"],
       },
       colors: {
+        neon: {
+          green: "#00ff88",
+          lime: "#22c55e",
+          glow: "rgba(0, 255, 136, 0.4)",
+        },
+        cyber: {
+          blue: "#0070f3",
+          electric: "#00d2ff",
+          sky: "#38bdf8",
+          glow: "rgba(0, 210, 255, 0.4)",
+        },
         cinema: {
-          black: "#030407",
-          onyx: "#080a11",
-          cyan: "#22d3ee",
-          violet: "#a855f7",
-          rose: "#f43f5e",
-          emerald: "#10b981",
-          amber: "#f59e0b",
+          black: "#020408",
+          onyx: "#060a12",
+          card: "rgba(8, 14, 26, 0.75)",
+        },
+      },
+      animation: {
+        "goo-pulse": "gooPulse 8s ease-in-out infinite alternate",
+        "liquid-float": "liquidFloat 6s ease-in-out infinite",
+      },
+      keyframes: {
+        gooPulse: {
+          "0%": { transform: "scale(1) translate(0px, 0px)" },
+          "50%": { transform: "scale(1.15) translate(25px, -15px)" },
+          "100%": { transform: "scale(0.92) translate(-20px, 15px)" },
+        },
+        liquidFloat: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
       },
     },

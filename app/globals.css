@@ -2,190 +2,189 @@
 @tailwind components;
 @tailwind utilities;
 
+
+
+.flag-ch {
+  display: inline-block;
+  animation: flagWave 2.8s ease-in-out infinite;
+}
+
+@keyframes flagWave {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    text-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2deg);
+    color: #00d2ff;
+    text-shadow: 0 0 14px rgba(0, 210, 255, 0.35);
+  }
+  75% {
+    transform: translateY(3px) rotate(2deg);
+    color: #00ff88;
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
+  }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.9;
+}
+
+@keyframes auroraA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.18); }
+}
+
+@keyframes auroraB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -35px) scale(1.12); }
+}
+
+@keyframes auroraC {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -45px) scale(1.2); }
+}
+
+.animate-aurora-a { animation: auroraA 14s ease-in-out infinite; }
+.animate-aurora-b { animation: auroraB 16s ease-in-out infinite; }
+.animate-aurora-c { animation: auroraC 18s ease-in-out infinite; }
+
+.nav-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 136, 0.08) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: navSheen 6s infinite ease-in-out;
+}
+
+@keyframes navSheen {
+  0%, 20% { transform: translateX(-100%); }
+  50%, 100% { transform: translateX(100%); }
+}
+
+.gooey-filter-container {
+  filter: url("#gooey-filter");
+}
+
 :root {
-  --cinema-black: #030407;
+  --cinema-black: #020408;
 }
 
 body {
   background-color: var(--cinema-black);
   color: #e2e8f0;
+  overflow-x: hidden;
 }
 
+/* Custom Cyber Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #030407;
+  background: #020408;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #0d1a2d;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee;
+  background: linear-gradient(180deg, #00d2ff, #00ff88);
 }
 
-section[id] {
-  scroll-margin-top: 5rem;
-}
-
-/* ---------- Glass card: reveal (replays every time it enters the screen) ---------- */
-.glass-card {
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s,
-    scale 0.25s,
-    opacity 0.6s ease var(--rd, 0s),
-    transform 0.9s cubic-bezier(0.2, 1.1, 0.3, 1) var(--rd, 0s);
-}
-
-.glass-card.rv {
-  opacity: 0;
-  transform: translate3d(var(--rx, 0px), var(--ry, 24px), 0) scale(0.96);
-  will-change: transform, opacity;
-}
-
-.glass-card.rv[data-in="1"] {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
-}
-
-/* floating only while the card is on screen */
-.glass-card.rv.is-float[data-in="1"] {
-  animation: cardFloat 6s ease-in-out infinite;
-  animation-delay: calc(var(--rd, 0s) + 0.9s);
-}
-
-@keyframes cardFloat {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -7px;
-  }
-}
-
-/* mouse spotlight (desktop only, updated through CSS variables) */
-.glass-spot {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(
-    520px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(34, 211, 238, 0.13),
-    transparent 80%
-  );
-}
-
-@media (hover: hover) {
-  .glass-card.is-int:hover {
-    border-color: rgba(34, 211, 238, 0.4);
-    box-shadow: 0 18px 40px -14px rgba(34, 211, 238, 0.25);
-    scale: 1.012;
-  }
-  .glass-card:hover > .glass-spot {
-    opacity: 1;
-  }
-}
-
-@media (hover: none) {
-  .glass-spot {
-    display: none;
-  }
-}
-
-.glass-card.is-int:active {
-  scale: 0.985;
-}
-
-/* no JavaScript or reduced motion: just show the cards */
-@media (scripting: none) {
-  .glass-card.rv {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .glass-card.rv {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    animation: none !important;
-  }
-}
-
-/* ---------- Background lights ---------- */
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-}
-.animate-aurora-a {
-  animation: auroraA 24s ease-in-out infinite;
-}
-.animate-aurora-b {
-  animation: auroraB 28s ease-in-out infinite;
-}
-.animate-aurora-c {
-  animation: auroraC 32s ease-in-out infinite;
-}
-@keyframes auroraA {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(120px, 80px) scale(1.15); }
-}
-@keyframes auroraB {
-  0%, 100% { transform: translate(0, 0) scale(1.05); }
-  50% { transform: translate(-140px, 100px) scale(0.92); }
-}
-@keyframes auroraC {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(100px, -120px) scale(1.2); }
-}
-
-/* phones and weaker laptops: keep the lights, stop moving them */
-html[data-perf="low"] .animate-aurora-a,
-html[data-perf="low"] .animate-aurora-b,
-html[data-perf="low"] .animate-aurora-c,
-html[data-perf="low"] .animate-glow {
-  animation: none;
-}
-
-.animate-glow {
-  animation: glowPulse 2.6s ease-in-out infinite;
-}
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.25); }
-  50% { box-shadow: 0 0 34px rgba(139, 92, 246, 0.5); }
-}
-
-/* ---------- Name wave (transform only) ---------- */
+/* FlagWave Letter Physics */
 .flag-ch {
   display: inline-block;
-  white-space: pre;
-  transform-origin: left center;
-  animation: flagWave 2.6s ease-in-out infinite;
-}
-@keyframes flagWave {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  25% { transform: translateY(-3px) rotate(-2deg); }
-  75% { transform: translateY(3px) rotate(2deg); }
-}
-html[data-perf="low"] .flag-ch {
-  animation: none;
+  animation: flagWave 2.8s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-aurora-a,
-  .animate-aurora-b,
-  .animate-aurora-c,
-  .animate-glow,
-  .flag-ch {
-    animation: none;
+@keyframes flagWave {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
   }
+  25% {
+    transform: translateY(-4px) rotate(-2deg);
+    color: #00d2ff;
+  }
+  75% {
+    transform: translateY(3px) rotate(2deg);
+    color: #00ff88;
+  }
+}
+
+/* Aurora Lights Blobs */
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.85;
+}
+
+@keyframes auroraA {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+
+@keyframes auroraB {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-50px, -35px) scale(1.1);
+  }
+}
+
+@keyframes auroraC {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -45px) scale(1.2);
+  }
+}
+
+.animate-aurora-a {
+  animation: auroraA 14s ease-in-out infinite;
+}
+.animate-aurora-b {
+  animation: auroraB 16s ease-in-out infinite;
+}
+.animate-aurora-c {
+  animation: auroraC 18s ease-in-out infinite;
+}
+
+/* SwipeMaskNav Sheen Effect */
+.nav-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 255, 136, 0.08) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: navSheen 6s infinite ease-in-out;
+}
+
+@keyframes navSheen {
+  0%, 20% {
+    transform: translateX(-100%);
+  }
+  50%, 100% {
+    transform: translateX(100%);
+  }
+}
+
+/* SVG Gooey Container */
+.gooey-filter-container {
+  filter: url("#gooey-filter");
 }
 
 @media print {
@@ -195,100 +194,5 @@ html[data-perf="low"] .flag-ch {
   }
   .no-print {
     display: none !important;
-  }
-}
-
-/* ---------- Navbar animation ---------- */
-@keyframes navDrop {
-  from { opacity: 0; transform: translateY(-22px) scale(0.92); }
-  to { opacity: 1; transform: none; }
-}
-.nav-drop {
-  animation: navDrop 0.7s cubic-bezier(0.2, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
-}
-
-.nav-sheen {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 30%;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.14), transparent);
-  animation: navSheen 6s ease-in-out infinite;
-}
-@keyframes navSheen {
-  0% { transform: translateX(-120%); }
-  60%, 100% { transform: translateX(420%); }
-}
-
-.logo-ring {
-  background: conic-gradient(#22d3ee, #8b5cf6, #f43f5e, #22d3ee);
-  animation: logoSpin 5s linear infinite;
-}
-@keyframes logoSpin {
-  to { transform: rotate(360deg); }
-}
-
-html[data-perf="low"] .nav-sheen,
-html[data-perf="low"] .logo-ring {
-  animation: none;
-}
-
-/* ---------- Water drop click effect ---------- */
-.water-ripple {
-  position: fixed;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  z-index: 9999;
-}
-.water-drop {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 10px;
-  height: 13px;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #22d3ee 55%, #8b5cf6);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
-  animation: waterDrop 0.5s ease-in both;
-}
-@keyframes waterDrop {
-  0% { transform: translate(-50%, -260%) scale(0.7); opacity: 1; }
-  70% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-}
-.water-ring {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 2px solid rgba(34, 211, 238, 0.75);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), inset 0 0 12px rgba(139, 92, 246, 0.25);
-  transform: translate(-50%, -50%) scale(0);
-  opacity: 0;
-  animation: waterRing 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: 0.3s;
-}
-.water-ring.r2 {
-  border-color: rgba(139, 92, 246, 0.65);
-  animation-delay: 0.42s;
-}
-.water-ring.r3 {
-  border-color: rgba(244, 63, 94, 0.5);
-  animation-delay: 0.56s;
-}
-@keyframes waterRing {
-  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
-  100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-drop, .nav-sheen, .logo-ring, .water-ripple {
-    animation: none !important;
   }
 }

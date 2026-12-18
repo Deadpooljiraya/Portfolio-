@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Deadpool's Portfolio",
+  title: "prathee's Portfolio",
   description:
     "Production AI Automation Engineer with 5+ years experience at TCS & Landmark Group UAE. Specialized in Oracle PL/SQL, FastAPI, and Qdrant RAG architectures.",
 };

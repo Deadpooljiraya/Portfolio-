@@ -1,52 +1,92 @@
 "use client";
 
-import { Bot, Database, ShieldAlert } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { PROJECTS, type Project } from "@/lib/data";
 import GlassCard from "@/components/ui/GlassCard";
+import ProjectModal from "@/components/modals/ProjectModal";
 
-const colorMap = {
-  cyan: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-  violet: "bg-violet-500/10 text-violet-400 border-violet-500/20",
-  emerald: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-} as const;
+export default function ProjectsSection() {
+  const [filter, setFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-const pillars = [
-  {
-    icon: ShieldAlert,
-    title: "Production Incident & RCA Ownership",
-    desc: "Carried production support responsibilities for SIM, Sahla, RFID, and POS stores across UAE & KSA. Sustained 99.8% SLA and verified Root Cause Analysis.",
-    color: "cyan" as const,
-  },
-  {
-    icon: Database,
-    title: "Oracle Dual-DB Topology",
-    desc: "Mastery of Central Office (CO) and Store Back Office (BO) routing. Dynamic IP lookups, Explain Plan cost optimization, and SELECT FOR UPDATE NOWAIT row locks.",
-    color: "violet" as const,
-  },
-  {
-    icon: Bot,
-    title: "Vector Search, RAG & Agents",
-    desc: "Engineering RAG architectures with Qdrant vector databases, recursive chunking with overlap, cosine similarity calculations, and Server-Sent Events telemetry.",
-    color: "emerald" as const,
-  },
-];
+  const categories = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.cat)))];
+  const filtered = filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.cat === filter);
 
-export default function PillarsRow() {
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {pillars.map((p) => {
-        const Icon = p.icon;
-        return (
-          <GlassCard key={p.title} containerClassName="rounded-3xl" className="space-y-4">
-            <div
-              className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${colorMap[p.color]}`}
+    <section id="projects" className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-end">
+        <div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00ff88]">
+            CHAPTER 01 // PRODUCTION BUILDS
+          </span>
+          <h2 className="mt-1 text-2xl font-black text-white sm:text-3xl">
+            Retail Systems, Leadership & AI Lab
+          </h2>
+        </div>
+
+        {/* Filter Pills in Cyber Blue & Neon Green */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <motion.button
+              key={cat}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setFilter(cat)}
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                filter === cat
+                  ? "bg-gradient-to-r from-[#00d2ff] to-[#00ff88] font-bold text-black shadow-[0_0_20px_rgba(0,255,136,0.35)]"
+                  : "border border-white/10 bg-white/5 text-neutral-400 hover:text-white"
+              }`}
             >
-              <Icon className="h-6 w-6" />
+              {cat}
+            </motion.button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {filtered.map((p, idx) => (
+          <GlassCard
+            key={p.id}
+            direction={idx % 2 === 0 ? "left" : "right"}
+            containerClassName="rounded-[2rem] cursor-pointer"
+            className="flex flex-col justify-between gap-5 p-8"
+            onClick={() => setSelectedProject(p)}
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="rounded-full border border-[#00d2ff]/30 bg-[#00d2ff]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#00d2ff]">
+                  {p.cat}
+                </span>
+                <span className="font-mono text-xs text-neutral-500">Click to inspect</span>
+              </div>
+              <h3 className="text-xl font-bold text-white transition-colors group-hover:text-[#00ff88]">
+                {p.title}
+              </h3>
+              <p className="text-xs leading-relaxed text-neutral-400">{p.tagline}</p>
             </div>
-            <h3 className="text-lg font-bold text-white">{p.title}</h3>
-            <p className="text-xs leading-relaxed text-gray-400">{p.desc}</p>
+
+            <div className="space-y-4 border-t border-white/10 pt-4">
+              <div className="flex flex-wrap gap-1.5">
+                {p.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-lg border border-white/5 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-neutral-300"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="flex items-center gap-1 text-xs font-bold text-[#00ff88] transition-transform group-hover:translate-x-1">
+                <span>View architectural deep dive</span>
+                <span>→</span>
+              </div>
+            </div>
           </GlassCard>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </section>
   );
 }

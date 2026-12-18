@@ -1,13 +1,18 @@
 "use client";
 
-import { Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Briefcase, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { motion } from "framer-motion";
 import GlassCard from "@/components/ui/GlassCard";
+
+const GITHUB_URL = "https://github.com/Deadpooljiraya";
+const LINKEDIN_URL = "https://www.linkedin.com/in/senthil-somasundaram-06b02120a";
+const NAUKRI_URL = "https://www.naukri.com/mnjuser/profile"; // paste your public Naukri profile link here
 
 const colorMap = {
   cyan: "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20",
   violet: "bg-violet-500/10 text-violet-400 border border-violet-500/20",
   emerald: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+  amber: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
 } as const;
 
 const contacts = [
@@ -29,8 +34,23 @@ const contacts = [
     icon: Linkedin,
     label: "LinkedIn Profile",
     value: "Connect on LinkedIn →",
-    href: "http://www.linkedin.com/in/senthil-somasundaram-06b02120a",
+    href: LINKEDIN_URL,
     color: "violet" as const,
+  },
+  {
+    icon: Github,
+    label: "GitHub",
+    value: "github.com/Deadpooljiraya →",
+    href: GITHUB_URL,
+    color: "emerald" as const,
+  },
+  {
+    icon: Briefcase,
+    label: "Naukri Profile",
+    value: "View on Naukri →",
+    href: NAUKRI_URL || null,
+    color: "amber" as const,
+    optional: true,
   },
   {
     icon: MapPin,
@@ -39,7 +59,7 @@ const contacts = [
     href: null,
     color: "emerald" as const,
   },
-];
+].filter((c) => !("optional" in c && c.optional && !c.href));
 
 export default function ContactSection() {
   return (
@@ -56,7 +76,7 @@ export default function ContactSection() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {contacts.map((c) => {
           const Icon = c.icon;
           const card = (

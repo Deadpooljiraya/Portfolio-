@@ -1,5 +1,8 @@
 import CinematicBackground from "@/components/background/CinematicBackground";
+import AuroraLights from "@/components/ui/AuroraLights";
+import Navbar from "@/components/ui/Navbar";
 import Reveal from "@/components/ui/Reveal";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import HeaderRow from "@/components/sections/HeaderRow";
 import HeroRow from "@/components/sections/HeroRow";
 import StatsRow from "@/components/sections/StatsRow";
@@ -12,8 +15,6 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import RoadmapSection from "@/components/sections/RoadmapSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/sections/Footer";
-import AuroraLights from "@/components/ui/AuroraLights";
-import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export default function Home() {
   return (
@@ -22,7 +23,11 @@ export default function Home() {
       <AuroraLights />
       <ScrollProgress />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col gap-6 px-4 py-4 md:px-8 md:py-8 xl:px-12">
+      <div className="relative z-40">
+        <Navbar />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col gap-6 px-4 pb-4 pt-2 md:px-8 md:pb-8 xl:px-12">
         <Reveal direction="down">
           <HeaderRow />
         </Reveal>

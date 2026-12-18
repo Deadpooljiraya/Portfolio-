@@ -18,7 +18,7 @@ export default function VisualsRow() {
         <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 via-amber-500/10 to-transparent" />
         <Image
           src={asset("/avatar.png")}
-          alt="Senthil Somasundaram 3D Avatar"
+          alt="Senthil Manimegalaiii 3D Avatar"
           fill
           priority
           sizes="(max-width: 768px) 100vw, 25vw"
@@ -29,7 +29,7 @@ export default function VisualsRow() {
           <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 sm:text-xs">
             Avatar
           </p>
-          <p className="text-xs font-medium text-white sm:text-sm">Senthil Somasundaram</p>
+          <p className="text-xs font-medium text-white sm:text-sm">Senthil Manimegalaiii</p>
         </div>
       </GlassCard>
 

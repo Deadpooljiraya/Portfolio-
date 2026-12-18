@@ -92,7 +92,7 @@ export default function ExperienceSection() {
 
       <GlassCard containerClassName="rounded-[2rem]" className="space-y-3" tilt={2}>
         <h3 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-          Senthil Somasundaram
+          Senthil – Python Developer & AI Automation Engineer
         </h3>
         <p className="text-sm font-semibold text-cyan-400">
           Python Developer | AI Automation Engineer | Generative AI

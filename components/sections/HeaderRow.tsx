@@ -38,7 +38,7 @@ export default function HeaderRow() {
         </div>
         <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">
             <FlagWave text="Senthil" className="text-neutral-500" />{" "}
-            <FlagWave text="Somasundaram." className="text-white" startIndex={7} />
+            <FlagWave text="Manimegalaiii" className="text-white" startIndex={7} />
           </h1>
         <p className="text-[11px] font-mono text-cyan-400/80 mt-1">
           AI Automation Engineer • TCS / Landmark Group UAE

@@ -1,7 +1,6 @@
 import CinematicBackground from "@/components/background/CinematicBackground";
 import AuroraLights from "@/components/ui/AuroraLights";
 import Navbar from "@/components/ui/Navbar";
-import Reveal from "@/components/ui/Reveal";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import HeaderRow from "@/components/sections/HeaderRow";
 import HeroRow from "@/components/sections/HeroRow";
@@ -23,60 +22,26 @@ export default function Home() {
       <AuroraLights />
       <ScrollProgress />
 
-      <div className="relative z-40">
+      <div className="sticky top-0 z-40">
         <Navbar />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col gap-6 px-4 pb-4 pt-2 md:px-8 md:pb-8 xl:px-12">
-        <Reveal direction="down">
-          <HeaderRow />
-        </Reveal>
-
-        <Reveal direction="up" delay={0.1}>
-          <HeroRow />
-        </Reveal>
-
-        <Reveal direction="scale">
-          <StatsRow />
-        </Reveal>
-
-        <Reveal direction="left">
-          <VisualsRow />
-        </Reveal>
-
-        <Reveal direction="up">
-          <PillarsRow />
-        </Reveal>
-
-        <Reveal direction="right">
-          <ProjectsSection />
-        </Reveal>
-
-        <Reveal direction="up">
-          <InteractiveLab />
-        </Reveal>
-
-        <Reveal direction="left">
-          <SkillsSection />
-        </Reveal>
-
-        <Reveal direction="up">
-          <ExperienceSection />
-        </Reveal>
-
-        <Reveal direction="right">
-          <RoadmapSection />
-        </Reveal>
-
-        <Reveal direction="scale">
-          <ContactSection />
-        </Reveal>
+        <HeaderRow />
+        <HeroRow />
+        <StatsRow />
+        <VisualsRow />
+        <PillarsRow />
+        <ProjectsSection />
+        <InteractiveLab />
+        <SkillsSection />
+        <ExperienceSection />
+        <RoadmapSection />
+        <ContactSection />
       </div>
 
       <div className="relative z-10">
-        <Reveal direction="up">
-          <Footer />
-        </Reveal>
+        <Footer />
       </div>
     </main>
   );

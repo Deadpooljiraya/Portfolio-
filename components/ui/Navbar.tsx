@@ -43,9 +43,9 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+      className={`w-full transition-colors duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-[#030407]/75 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-[#030407]/95"
           : "border-b border-transparent bg-transparent"
       }`}
     >

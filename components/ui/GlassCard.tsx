@@ -1,8 +1,17 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useInView,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import { cn } from "@/lib/utils";
+
+type Side = "left" | "right" | "up";
 
 interface GlassCardProps {
   children: React.ReactNode;
@@ -11,6 +20,10 @@ interface GlassCardProps {
   onClick?: () => void;
   interactive?: boolean;
   tilt?: number;
+  reveal?: boolean;
+  from?: "auto" | Side;
+  delay?: number;
+  float?: boolean;
 }
 
 export default function GlassCard({
@@ -19,10 +32,40 @@ export default function GlassCard({
   containerClassName,
   onClick,
   interactive = true,
-  tilt = 4,
+  tilt = 3,
+  reveal = true,
+  from = "auto",
+  delay = 0,
+  float = false,
 }: GlassCardProps) {
+  const reduce = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [side, setSide] = useState<Side | null>(from === "auto" ? null : from);
+
+  const inView = useInView(cardRef, {
+    once: true,
+    amount: 0.12,
+    margin: "0px 0px -40px 0px",
+  });
+
+  // Decide left or right from where the card sits on the page
+  useEffect(() => {
+    if (from !== "auto") {
+      setSide(from);
+      return;
+    }
+    const el = cardRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    if (r.width > vw * 0.6) {
+      const row = Math.floor((r.top + window.scrollY) / 280);
+      setSide(row % 2 === 0 ? "left" : "right");
+    } else {
+      setSide(r.left + r.width / 2 < vw / 2 ? "left" : "right");
+    }
+  }, [from]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -56,6 +99,37 @@ export default function GlassCard({
     rotYRaw.set(0);
   };
 
+  const animateIn = reveal && !reduce;
+
+  const hiddenX = side === "left" ? -140 : side === "right" ? 140 : 0;
+  const hiddenY = side === "up" ? 60 : 24;
+  const hiddenRot = side === "left" ? -4 : side === "right" ? 4 : 0;
+
+  const hidden = {
+    opacity: 0,
+    x: hiddenX,
+    y: hiddenY,
+    rotate: hiddenRot,
+    scale: 0.94,
+    transition: { duration: 0 },
+  };
+
+  const shown = {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    rotate: 0,
+    scale: 1,
+    transition: {
+      type: "spring" as const,
+      stiffness: 70,
+      damping: 15,
+      mass: 1,
+      delay,
+      opacity: { duration: 0.6, delay },
+    },
+  };
+
   return (
     <motion.div
       ref={cardRef}
@@ -63,13 +137,23 @@ export default function GlassCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleLeave}
       onClick={onClick}
-      whileHover={interactive ? { y: -4, transition: { duration: 0.2 } } : undefined}
+      initial={false}
+      animate={animateIn ? (inView ? shown : hidden) : undefined}
+      whileHover={interactive ? { y: -3, transition: { duration: 0.2 } } : undefined}
       whileTap={onClick ? { scale: 0.985 } : undefined}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 1000,
+        ...(float && !reduce
+          ? { animationDelay: `${(delay * 3 + 1.2).toFixed(2)}s` }
+          : {}),
+      }}
       className={cn(
-        "group relative isolate overflow-hidden border border-white/10 bg-[rgba(12,16,28,0.72)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-300",
+        "group relative isolate overflow-hidden border border-white/10 bg-[rgba(12,16,28,0.88)] transition-[border-color,box-shadow] duration-300",
         interactive &&
           "hover:shadow-[0_20px_45px_-12px_rgba(34,211,238,0.28),0_0_30px_-8px_rgba(139,92,246,0.25)]",
+        float && "card-float",
         containerClassName
       )}
     >

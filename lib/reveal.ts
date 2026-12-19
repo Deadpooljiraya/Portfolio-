@@ -38,5 +38,17 @@ export function observeReveal(el: HTMLElement, from: string = "auto") {
 
   const obs = getObserver();
   obs.observe(el);
-  return () => obs.unobserve(el);
+
+  // safety net: if a card is on screen but never got revealed, show it
+  const failsafe = setTimeout(() => {
+    const b = el.getBoundingClientRect();
+    if (el.dataset.in !== "1" && b.top < window.innerHeight && b.bottom > 0) {
+      el.dataset.in = "1";
+    }
+  }, 1500);
+
+  return () => {
+    clearTimeout(failsafe);
+    obs.unobserve(el);
+  };
 }

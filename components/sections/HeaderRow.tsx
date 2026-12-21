@@ -31,7 +31,7 @@ export default function HeaderRow() {
       {/* Title Block */}
       <GlassCard containerClassName="md:col-span-2 rounded-3xl" className="flex flex-col justify-center">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_#10b981]" />
+          <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_#8cff2e]" />
           <span className="text-xs font-medium text-emerald-500 uppercase tracking-wider">
             System Online
           </span>

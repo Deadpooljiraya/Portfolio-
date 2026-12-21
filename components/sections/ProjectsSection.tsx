@@ -36,7 +36,7 @@ export default function ProjectsSection() {
               onClick={() => setFilter(cat)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                 filter === cat
-                  ? "bg-cyan-500 font-bold text-black shadow-[0_0_15px_rgba(34,211,238,0.4)]"
+                  ? "bg-cyan-500 font-bold text-black shadow-[0_0_15px_rgba(140, 255, 46,0.4)]"
                   : "border border-white/5 bg-white/5 text-gray-400 hover:text-white"
               }`}
             >

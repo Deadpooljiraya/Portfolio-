@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const colors = {
-  cyan: "rgba(34,211,238,0.35)",
-  violet: "rgba(139,92,246,0.35)",
-  rose: "rgba(244,63,94,0.3)",
+  cyan: "rgba(140, 255, 46,0.35)",
+  violet: "rgba(30, 144, 255,0.35)",
+  rose: "rgba(95, 182, 255,0.3)",
   emerald: "rgba(16,185,129,0.3)",
 } as const;
 

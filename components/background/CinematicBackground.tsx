@@ -53,7 +53,7 @@ export default function CinematicBackground() {
       vx: (Math.random() - 0.5) * 0.7,
       vy: (Math.random() - 0.5) * 0.7,
       r: Math.random() * 1.6 + 0.6,
-      c: Math.random() > 0.5 ? "rgba(34,211,238,0.45)" : "rgba(168,85,247,0.45)",
+      c: Math.random() > 0.5 ? "rgba(140, 255, 46,0.45)" : "rgba(30, 144, 255,0.45)",
     }));
 
     const render = () => {
@@ -110,12 +110,11 @@ export default function CinematicBackground() {
       <div
         className="pointer-events-none fixed inset-0 z-0"
         style={{
-          backgroundColor: "#030407",
+          backgroundColor: "#03060b",
           backgroundImage: `
-            radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.10) 0%, transparent 40%),
-            radial-gradient(circle at 88% 22%, rgba(168, 85, 247, 0.10) 0%, transparent 45%),
-            radial-gradient(circle at 50% 80%, rgba(244, 63, 94, 0.07) 0%, transparent 50%),
-            linear-gradient(180deg, #030407 0%, #060913 50%, #020305 100%)
+            radial-gradient(ellipse 55% 38% at 18% 108%, rgba(30,144,255,0.55) 0%, rgba(30,144,255,0.18) 45%, transparent 75%),
+            radial-gradient(ellipse 50% 34% at 85% 106%, rgba(140,255,46,0.40) 0%, rgba(140,255,46,0.12) 45%, transparent 75%),
+            linear-gradient(180deg, #020409 0%, #020409 100%)
           `,
         }}
       />
@@ -127,7 +126,7 @@ export default function CinematicBackground() {
         className="pointer-events-none fixed left-0 top-0 z-[1] hidden h-[500px] w-[500px] opacity-0 transition-opacity duration-500 md:block"
         style={{
           background:
-            "radial-gradient(circle, rgba(34,211,238,0.07) 0%, rgba(168,85,247,0.04) 35%, transparent 70%)",
+            "radial-gradient(circle, rgba(140, 255, 46,0.07) 0%, rgba(30, 144, 255,0.04) 35%, transparent 70%)",
           willChange: "transform",
         }}
       />

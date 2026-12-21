@@ -45,7 +45,7 @@ export default function Navbar() {
     <header
       className={`w-full transition-colors duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-[#030407]/90"
+          ? "border-b border-white/10 bg-[#03060b]/90"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -58,7 +58,7 @@ export default function Navbar() {
         >
           <span className="relative h-9 w-9 overflow-hidden rounded-xl p-[1.5px] transition-transform group-hover:scale-105">
             <span className="logo-ring absolute -inset-1/2" />
-            <span className="relative flex h-full w-full items-center justify-center rounded-[10px] bg-[#05070d] text-[11px] font-black text-cyan-300">
+            <span className="relative flex h-full w-full items-center justify-center rounded-[10px] bg-[#03060b] text-[11px] font-black text-cyan-300">
               SM
             </span>
           </span>

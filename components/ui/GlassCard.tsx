@@ -51,7 +51,7 @@ export default function GlassCard({
       onMouseMove={interactive ? handleMove : undefined}
       style={{ "--rd": `${delay}s` } as React.CSSProperties}
       className={cn(
-        "glass-card group relative isolate overflow-hidden border border-white/10 bg-[rgba(12,16,28,0.88)]",
+        "glass-card group relative isolate overflow-hidden border border-white/10 bg-[rgba(5, 9, 16,0.88)]",
         reveal && "rv",
         reveal && float && "is-float",
         interactive && "is-int",

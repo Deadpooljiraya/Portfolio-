@@ -26,7 +26,7 @@ export default function TimelineGlass({ items }: { items: TimelineItem[] }) {
       <div className="absolute bottom-2 left-3 top-2 w-px bg-white/10" />
       <motion.div
         style={{ scaleY }}
-        className="absolute bottom-2 left-3 top-2 w-px origin-top bg-gradient-to-b from-cyan-400 via-violet-500 to-rose-500 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
+        className="absolute bottom-2 left-3 top-2 w-px origin-top bg-gradient-to-b from-cyan-400 via-violet-500 to-rose-500 shadow-[0_0_12px_rgba(140, 255, 46,0.8)]"
       />
 
       <div className="space-y-5">
@@ -41,7 +41,7 @@ export default function TimelineGlass({ items }: { items: TimelineItem[] }) {
           >
             <span className="absolute -left-[28px] top-7 flex h-4 w-4 items-center justify-center">
               <span className="absolute h-4 w-4 animate-ping rounded-full bg-cyan-400/40" />
-              <span className="relative h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_12px_#22d3ee]" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_12px_#8cff2e]" />
             </span>
 
             <GlassCard containerClassName="rounded-2xl" className="space-y-3" tilt={2}>

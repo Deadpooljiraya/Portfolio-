@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --cinema-black: #030407;
+  --cinema-black: #03060b;
 }
 
 body {
@@ -15,14 +15,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #030407;
+  background: #03060b;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee;
+  background: #8cff2e;
 }
 
 section[id] {
@@ -76,15 +76,15 @@ section[id] {
   transition: opacity 0.3s;
   background: radial-gradient(
     520px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(34, 211, 238, 0.13),
+    rgba(140, 255, 46, 0.13),
     transparent 80%
   );
 }
 
 @media (hover: hover) {
   .glass-card.is-int:hover {
-    border-color: rgba(34, 211, 238, 0.4);
-    box-shadow: 0 18px 40px -14px rgba(34, 211, 238, 0.25);
+    border-color: rgba(140, 255, 46, 0.4);
+    box-shadow: 0 18px 40px -14px rgba(140, 255, 46, 0.25);
     scale: 1.012;
   }
   .glass-card:hover > .glass-spot {
@@ -158,8 +158,8 @@ html[data-perf="low"] .animate-glow {
   animation: glowPulse 2.6s ease-in-out infinite;
 }
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 18px rgba(34, 211, 238, 0.25); }
-  50% { box-shadow: 0 0 34px rgba(139, 92, 246, 0.5); }
+  0%, 100% { box-shadow: 0 0 18px rgba(140, 255, 46, 0.25); }
+  50% { box-shadow: 0 0 34px rgba(30, 144, 255, 0.5); }
 }
 
 /* ---------- Name wave (transform only) ---------- */
@@ -215,7 +215,7 @@ html[data-perf="low"] .flag-ch {
   left: 0;
   width: 30%;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.14), transparent);
+  background: linear-gradient(90deg, transparent, rgba(140, 255, 46, 0.14), transparent);
   animation: navSheen 6s ease-in-out infinite;
 }
 @keyframes navSheen {
@@ -224,7 +224,7 @@ html[data-perf="low"] .flag-ch {
 }
 
 .logo-ring {
-  background: conic-gradient(#22d3ee, #8b5cf6, #f43f5e, #22d3ee);
+  background: conic-gradient(#8cff2e, #1e90ff, #5fb6ff, #8cff2e);
   animation: logoSpin 5s linear infinite;
 }
 @keyframes logoSpin {
@@ -251,8 +251,8 @@ html[data-perf="low"] .logo-ring {
   width: 10px;
   height: 13px;
   border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #22d3ee 55%, #8b5cf6);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+  background: radial-gradient(circle at 35% 30%, #ffffff, #8cff2e 55%, #1e90ff);
+  box-shadow: 0 0 10px rgba(140, 255, 46, 0.7);
   animation: waterDrop 0.5s ease-in both;
 }
 @keyframes waterDrop {
@@ -267,19 +267,19 @@ html[data-perf="low"] .logo-ring {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  border: 2px solid rgba(34, 211, 238, 0.75);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), inset 0 0 12px rgba(139, 92, 246, 0.25);
+  border: 2px solid rgba(140, 255, 46, 0.75);
+  box-shadow: 0 0 16px rgba(140, 255, 46, 0.35), inset 0 0 12px rgba(30, 144, 255, 0.25);
   transform: translate(-50%, -50%) scale(0);
   opacity: 0;
   animation: waterRing 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: 0.3s;
 }
 .water-ring.r2 {
-  border-color: rgba(139, 92, 246, 0.65);
+  border-color: rgba(30, 144, 255, 0.65);
   animation-delay: 0.42s;
 }
 .water-ring.r3 {
-  border-color: rgba(244, 63, 94, 0.5);
+  border-color: rgba(95, 182, 255, 0.5);
   animation-delay: 0.56s;
 }
 @keyframes waterRing {
@@ -291,4 +291,30 @@ html[data-perf="low"] .logo-ring {
   .nav-drop, .nav-sheen, .logo-ring, .water-ripple {
     animation: none !important;
   }
+}
+
+/* ---------- Montara neon ---------- */
+.glass-card {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.glass-card.is-int:hover {
+  border-color: rgba(140, 255, 46, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(140, 255, 46, 0.14),
+    0 0 26px -4px rgba(140, 255, 46, 0.28),
+    0 20px 50px -14px rgba(30, 144, 255, 0.5);
+}
+
+.neon-text {
+  text-shadow: 0 0 16px rgba(140, 255, 46, 0.55);
+}
+.neon-btn {
+  box-shadow: 0 0 22px rgba(140, 255, 46, 0.45);
+}
+.neon-btn:hover {
+  box-shadow: 0 0 34px rgba(140, 255, 46, 0.7);
+}
+
+h2 {
+  text-shadow: 0 0 30px rgba(30, 144, 255, 0.35);
 }
